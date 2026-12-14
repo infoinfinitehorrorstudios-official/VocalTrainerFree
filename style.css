@@ -1,0 +1,332 @@
+:root {
+  --bg-dark: #0d0d12;
+  --bg-card: #16161f;
+  --bg-item: #1f1f2c;
+  --accent: #a855f7;
+  --accent-glow: rgba(168, 85, 247, 0.35);
+  --green: #10b981;
+  --red: #ef4444;
+  --text-main: #f4f4f6;
+  --text-muted: #9ca3af;
+  --border: #2a2a3a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1100px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.logo h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+.btn-primary.active {
+  background: var(--red);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+.btn-secondary {
+  background: var(--bg-item);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+}
+
+/* Responsive Grid: 1 Spalte auf Handy, 2 Spalten auf Tablet/PC */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .app-container {
+    padding: 24px;
+  }
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h2 {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.badge {
+  background: var(--bg-item);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Pitch Tuner Display */
+.tuner-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.note-big {
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: var(--text-main);
+  transition: color 0.15s ease;
+}
+
+.note-big.in-tune {
+  color: var(--green);
+  text-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.cents-label {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.tuner-bar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  background: var(--bg-item);
+  border-radius: 99px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.tuner-center-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--green);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.tuner-indicator {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 18px;
+  border-radius: 99px;
+  background: var(--accent);
+  left: 50%;
+  transform: translateX(-50%);
+  transition: left 0.08s ease-out, background 0.15s ease;
+}
+
+.tuner-scale {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+#pitchCanvas {
+  width: 100%;
+  height: 130px;
+  background: #101017;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Track List */
+.track-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.track-item {
+  background: var(--bg-item);
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border 0.2s ease;
+}
+
+.track-item.active {
+  border-color: var(--accent);
+  background: rgba(168, 85, 247, 0.12);
+}
+
+.track-tag {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+
+/* Audio Player Controls */
+.player-controls {
+  margin-top: auto;
+  background: var(--bg-item);
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.np-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.buttons-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-play {
+  flex: 1;
+  background: var(--accent);
+  color: white;
+  padding: 12px;
+}
+
+.btn-icon {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+}
+
+.btn-icon.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

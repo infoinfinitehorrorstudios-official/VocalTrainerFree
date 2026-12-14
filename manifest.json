@@ -1,0 +1,9 @@
+{
+  "name": "Vocal Studio – Gesangstrainer",
+  "short_name": "VocalStudio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#0d0d12",
+  "orientation": "any"
+}

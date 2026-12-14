@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d12" />
+  <title>Vocal Studio – Gesangstrainer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="dot"></span>
+        <h1>Vocal Studio</h1>
+      </div>
+      <button id="micToggleBtn" class="btn btn-primary">
+        🎤 Mikrofon starten
+      </button>
+    </header>
+
+    <!-- Hauptbereich: Responsive Grid für Handy, Tablet & PC -->
+    <main class="main-grid">
+      
+      <!-- Karte 1: Live Pitch Detector -->
+      <section class="card pitch-card">
+        <div class="card-header">
+          <h2>Live Tonhöhe</h2>
+          <span id="freqDisplay" class="badge">0 Hz</span>
+        </div>
+
+        <div class="tuner-display">
+          <div id="noteDisplay" class="note-big">--</div>
+          <div id="centsText" class="cents-label">Mikrofon aktivieren & singen</div>
+          
+          <!-- Stimm-Balken (Zu tief <-> Perfekt <-> Zu hoch) -->
+          <div class="tuner-bar-wrapper">
+            <div class="tuner-center-line"></div>
+            <div id="tunerIndicator" class="tuner-indicator"></div>
+          </div>
+          <div class="tuner-scale">
+            <span>Zu tief</span>
+            <span>Perfekt</span>
+            <span>Zu hoch</span>
+          </div>
+        </div>
+
+        <!-- Live Pitch Verlauf (Canvas) -->
+        <canvas id="pitchCanvas"></canvas>
+      </section>
+
+      <!-- Karte 2: Songs & Custom Upload -->
+      <section class="card player-card">
+        <div class="card-header">
+          <h2>Übungen & Eigene Songs</h2>
+          <label for="audioUpload" class="btn btn-secondary upload-btn">
+            + Eigener Song
+          </label>
+          <input type="file" id="audioUpload" accept="audio/*" hidden />
+        </div>
+
+        <!-- Song-Liste -->
+        <ul id="trackList" class="track-list"></ul>
+
+        <!-- Audio Player Controls -->
+        <div class="player-controls">
+          <div class="now-playing">
+            <span class="np-label">Aktuell ausgewählt:</span>
+            <strong id="currentTrackTitle">C-Dur Tonleiter (Warm-Up)</strong>
+          </div>
+
+          <div class="progress-container">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+            <span id="durationTime">0:00</span>
+          </div>
+
+          <div class="buttons-row">
+            <button id="playPauseBtn" class="btn btn-play">▶ Abspielen</button>
+            <button id="loopBtn" class="btn btn-icon" title="Wiederholen">🔁</button>
+          </div>
+
+          <!-- Tempo / Pitch Regler -->
+          <div class="speed-control">
+            <label for="speedSlider">Tempo: <strong id="speedValue">1.0x</strong></label>
+            <input type="range" id="speedSlider" min="0.5" max="1.5" step="0.05" value="1.0" />
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Verstecktes Audio-Element für MP3/WAV Dateien -->
+  <audio id="audioPlayer" crossorigin="anonymous"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
